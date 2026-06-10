@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="menu">
+        <a class="link" href="#">Home</a>
+        <a class="link" href="#">Sobre</a>
+        <a class="link" href="#">Contato</a>
+    </nav>
+
+    <div class="vitrine"> 
+
+        <article class="lutador">
+            <img src="download (1).jfif" alt="Anderson Silva">
+            <h2>Anderson Silva</h2>
+            <p>É amplamente considerado um dos maiores lutadores de todos os tempos. O brasileiro dominou a categoria dos pesos-médios do UFC, estabelecendo o recorde de maior sequência de vitórias (16) e o segundo maior número de defesas de cinturão consecutivas (10). Ficou mundialmente famoso por sua precisão cirúrgica, esquivas plásticas e estilo que parecia saído do cinema.</p>
+            <button>Ver Perfil</button>
+        </article>
+        <article class="lutador">
+            <img src="download.jfif" alt="Chael Sonnen">
+            <h2>Chael Sonnen</h2>
+            <p>O falastrão americano foi o rival mais polêmico e marcante de Anderson Silva. Conhecido por seu wrestling de elite e por provocar intensamente o Brasil, Sonnen chocou o mundo ao dominar Anderson por mais de quatro rounds no UFC 117, antes de ser finalizado de forma dramática nos minutos finais. As duas lutas entre eles entraram para a história como clássicos do esporte.</p>
+            <button>Ver Perfil</button>
+        </article>
+        <article class="lutador">
+            <img src="download (2).jfif" alt="Vitor Belfort">
+            <h2>Vitor Belfort</h2>
+            <p>Parceiro de treino de Anderson no passado, protagonizou com ele o "Combate do Século" no UFC 126 em 2011. Belfort era conhecido por suas mãos explosivas e velocidade assustadora desde a adolescência. Na luta contra o Spider, acabou derrotado por um nocaute histórico com um chute frontal no queixo, momento que popularizou o MMA definitivamente no Brasil.</p>
+            <button>Ver Perfil</button>
+        </article>
+        <article class="lutador">
+            <img src="download (3).jfif" alt="Chris Weidman">
+            <h2>Chris Weidman</h2>
+            <p>O homem que encerrou o reinado de Anderson Silva. O lutador americano de wrestling e jiu-jitsu chocou o mundo no UFC 162 ao nocautear o Spider enquanto este provocava no octógono. Na revanche imediata (UFC 168), Weidman manteve o cinturão após Anderson sofrer uma grave fratura na perna ao ter um chute bloqueado.</p>
+            <button>Ver Perfil</button>
+        </article>
+
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.heroi');
+
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') return;
+
+                cards.forEach(c => {
+                    if (c !== card) c.classList.remove('ativo');
+                });
+                
+                card.classList.toggle('ativo');
+            });
+        });
+    </script>
+</body>
+</html>

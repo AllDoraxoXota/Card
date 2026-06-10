@@ -1,0 +1,130 @@
+@import url('https://googleapis.com');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #0b0f19; /* Azul escuro profundo em vez de preto puro */
+    color: #f1f5f9;
+    font-family: 'Roboto', sans-serif;
+}
+
+.menu{
+    position: sticky;
+    top: 0;
+    padding: 20px;
+    background-color: rgba(11, 15, 25, 0.75); /* Fundo escuro semi-transparente */
+    backdrop-filter: blur(12px); /* Efeito de vidro craquelado/neon */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid #8a2be2; /* Linha neon roxa divisória */
+    text-align: center;
+    z-index: 100;
+}
+
+.link{
+    text-decoration: none;
+    font-family: 'Bangers', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin: 0 25px;
+    color: #00f2fe; /* Ciano elétrico para alto contraste */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.link:hover {
+    color: #9d4edd; /* Roxo vibrante no hover */
+    text-shadow: 0 0 15px #9d4edd, 0 0 5px #00f2fe; /* Brilho duplo */
+}
+
+.vitrine{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+   max-width: 1200px;
+   padding: 60px 20px;
+   gap: 30px;
+   margin: 0 auto;
+}
+
+.lutador{
+    background-color: #161a2b; /* Card levemente mais claro que o fundo */
+    border: 2px solid rgba(0, 242, 254, 0.2); /* Borda inicial em ciano discreto */
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+/* O SUPER EFEITO: Funciona tanto no HOVER quanto no ATIVO */
+.lutador:hover,
+.lutador.ativo {
+    transform: scale(1.06) translateY(-10px);
+    border-color: #9d4edd; /* Borda muda para o roxo neon */
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.5), 0 20px 40px rgba(0, 0, 0, 0.7);
+    z-index: 10;
+}
+
+.lutador img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s ease;
+}
+
+/* A foto também ganha zoom nos dois estados */
+.lutador:hover img,
+.lutador.ativo img {
+    transform: scale(1.02);
+}
+
+.lutador h2 {
+    font-family: 'Bangers', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.lutador p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.lutador button {
+    background: linear-gradient(135deg, #7b2cbf, #9d4edd); /* Gradiente roxo nos botões */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(157, 78, 221, 0.3);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.lutador button:hover {
+    background: linear-gradient(135deg, #00f2fe, #4facfe); /* Botão muda para ciano ao passar o mouse */
+    color: #0b0f19; /* Texto escuro para garantir leitura no fundo claro */
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.5);
+}
